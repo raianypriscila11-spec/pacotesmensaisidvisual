@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacotes de Identidade Visual</title>
+  <style>
+    :root {
+      --bg: #1d0120;        /* fundo escuro elegante */
+      --card: #1a0118;      /* cartão */
+      --text: #e5e7eb;      /* texto principal */
+      --muted: #94a3b8;     /* texto secundário */
+      --brand: #ff6b35;     /* destaque */
+      --accent: #78c0a8;    /* acento 2 */
+      --ink: #2e4057;       /* azul profundo */
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% 10%, #172554 0%, #0b1024 50%, #0a0f22 100%);
+      color: var(--text);
+    }
+
+    /* wrapper */
+    .wrap { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    h1 { font-size: clamp(20px, 3.6vw, 34px); margin: 0; letter-spacing: .3px; }
+    .tools { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { background: #ffffff15; border: 1px solid #ffffff22; color: var(--text); padding: 10px 14px; border-radius: 14px; cursor: pointer; font-weight: 600; }
+    .btn:hover { background:#ffffff22; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #111827; }
+
+    /* carousel */
+    .carousel { position: relative; margin-top: 16px; background: linear-gradient(180deg, #0b1024 0%, #0b1226 100%); border:1px solid #ffffff12; border-radius: var(--radius); overflow: hidden; }
+    .track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; scroll-snap-type: x mandatory; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .track::-webkit-scrollbar { display:none; }
+
+    .slide { position: relative; min-height: 78vh; padding: clamp(18px, 3vw, 36px); display: grid; grid-template-columns: 1fr; gap: 18px; align-content: center; scroll-snap-align: start; }
+    .card { background: #ffffff05; border: 1px solid #ffffff14; border-radius: var(--radius); padding: clamp(16px, 2.4vw, 24px); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+
+    .kicker { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
+    .title { font-size: clamp(22px, 3vw, 36px); line-height: 1.15; margin: 6px 0 10px; color: #fff; }
+    .lead { color: var(--muted); font-size: clamp(14px, 1.6vw, 18px); }
+
+    .list { display:grid; gap:10px; margin: 12px 0 0; }
+    .item { display:flex; gap:10px; align-items:flex-start; }
+    .dot { width: 10px; height: 10px; border-radius:999px; margin-top:7px; background: linear-gradient(135deg, var(--brand), #ff915e); box-shadow: 0 0 0 3px #ff6b3514; }
+
+    .price { display:inline-block; margin-top: 12px; font-weight:800; color:#111827; background: linear-gradient(135deg, #ff6b35, #ffd3c4); padding: 8px 12px; border-radius: 12px; }
+
+    /* nav arrows */
+    .nav { position:absolute; inset: 0; pointer-events: none; }
+    .arrow { position:absolute; top:50%; transform: translateY(-50%); pointer-events: all; border:none; width:44px; height:44px; border-radius:999px; display:grid; place-items:center; background:#ffffff10; color:#fff; cursor:pointer; backdrop-filter: blur(4px); }
+    .arrow:hover { background:#ffffff25; }
+    .arrow.left { left: 12px; }
+    .arrow.right { right: 12px; }
+
+    /* pager */
+    .pager { display:flex; gap:8px; justify-content:center; align-items:center; padding:16px; }
+    .bullet { width:10px; height:10px; border-radius:999px; background:#ffffff25; }
+    .bullet.active { background: var(--brand); box-shadow: 0 0 0 3px #ff6b3516; }
+
+    /* grid for package slides */
+    .cols { display:grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px){ .cols{ grid-template-columns: 1.2fr 1fr; } .slide{ min-height: 70vh; } }
+
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#111827; color:#fff; border:1px solid #ffffff22; font-weight:700; }
+    .cta { display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+
+    a.link { color: #fff; text-decoration: none; border-bottom: 1px dashed #ffffff55; }
+    .small { font-size: .9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Raiany Anjos</h1>
+      <h1>Pacotes de Identidade Visual</h1>
+
+      <div class="tools">
+        <button class="btn" id="prev">◀</button>
+        <button class="btn" id="next">▶</button>
+      </div>
+    </header>
+
+    <section class="carousel" aria-roledescription="carousel">
+      <div class="track" id="track">
+
+        <!-- Slide 1 – Capa -->
+        <article class="slide" aria-label="Slide 1 – Capa">
+          <div class="card">
+            <h2 class="title">Sua marca merece uma <span style="color:var(--brand)">identidade única</span></h2>
+            <p class="lead">Sua marca merece uma identidade visual que transmita profissionalismo, destaque seus valores e conquiste a confiança do público, tornando-a única e memorável no mercado.</p>
+            <div class="cta">
+              <span class="badge">@raiany_anjoss</span>
+              <span class="badge" style="background: linear-gradient(135deg, #20001f, #330931); border-color:#ffffff18">Design & Branding</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2 – Quem sou eu -->
+        <article class="slide" aria-label="Slide 2 – Sobre">
+          <div class="card cols">
+            <div>
+              <div class="kicker">Quem sou eu</div>
+              <h2 class="title">Oi, eu sou <span style="color:var(--accent)">Raiany Anjos</span></h2>
+              <p class="lead">Designer em formação. Ajudo marcas a transmitirem <strong>profissionalismo</strong> e <strong>confiança</strong> através de identidade visual estratégica e posts que convertem.</p>
+            </div>
+            <div class="card" style="background:#ffffff03">
+              <div class="kicker">Como trabalho</div>
+              <div class="list">
+                <div class="item"><span class="dot"></span><span>Diagnóstico rápido do negócio e público.</span></div>
+                <div class="item"><span class="dot"></span><span>Proposta objetiva com entregas e prazos.</span></div>
+                <div class="item"><span class="dot"></span><span>Entrega de kit visual + exemplos aplicados.</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3 – Pacote 1 -->
+        <article class="slide" aria-label="Slide 3 – Pacote Essencial">
+          <div class="card">
+            <div class="kicker">Pacote 1</div>
+            <h2 class="title">Identidade Visual <span style="color:var(--brand)">Essencial</span></h2>
+            <p class="lead">Base sólida para começar com consistência e profissionalismo.</p>
+            <div class="list">
+              <div class="item"><span class="dot"></span><span>Logo (principal + variações)</span></div>
+              <div class="item"><span class="dot"></span><span>Paleta de cores personalizada</span></div>
+              <div class="item"><span class="dot"></span><span>Tipografia definida (títulos e textos)</span></div>
+              <div class="item"><span class="dot"></span><span>Mini manual de uso da marca</span></div>
+            </div>
+            <div class="cta">
+              <span class="price">Investimento sugerido: R$ 300–500</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 4 – Pacote 2 -->
+        <article class="slide" aria-label="Slide 4 – Pacote Identidade + Redes">
+          <div class="card">
+            <div class="kicker">Pacote 2</div>
+            <h2 class="title">Identidade + <span style="color:var(--accent)">Redes Sociais</span></h2>
+            <p class="lead">Para já começar com feed organizado e visual consistente.</p>
+            <div class="list">
+              <div class="item"><span class="dot"></span><span>Tudo do Pacote 1</span></div>
+              <div class="item"><span class="dot"></span><span>6 artes para feed/stories</span></div>
+              <div class="item"><span class="dot"></span><span>Kit de destaques para Instagram</span></div>
+              <div class="item"><span class="dot"></span><span>Mockups de aplicação (cartão, cardápio, embalagem)</span></div>
+            </div>
+            <div class="cta">
+              <span class="price">Investimento sugerido: R$ 550–850</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 5 – Pacote 3 -->
+        <article class="slide" aria-label="Slide 5 – Pacote Completo + Acompanhamento">
+          <div class="card">
+            <div class="kicker">Pacote 3</div>
+            <h2 class="title">Completo + <span style="color:var(--brand)">Acompanhamento</span></h2>
+            <p class="lead">Consistência mensal com suporte e calendário de conteúdos.</p>
+            <div class="list">
+              <div class="item"><span class="dot"></span><span>Tudo do Pacote 2</span></div>
+              <div class="item"><span class="dot"></span><span>12 artes mensais (feed/stories)</span></div>
+              <div class="item"><span class="dot"></span><span>Suporte e pequenos ajustes no mês</span></div>
+              <div class="item"><span class="dot"></span><span>Sugestão de calendário de postagens</span></div>
+            </div>
+            <div class="cta">
+              <span class="price">Investimento sugerido: R$ 900–1.400 / mês</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 6 – Extras -->
+        <article class="slide" aria-label="Slide 6 – Extras">
+          <div class="card cols">
+            <div>
+              <div class="kicker">Extras</div>
+              <h2 class="title">Serviços <span style="color:var(--accent)">Adicionais</span> 🎁</h2>
+              <div class="list">
+                <div class="item"><span class="dot"></span><span>Arte avulsa: R$ 30–70</span></div>
+                <div class="item"><span class="dot"></span><span>Consultoria estratégica: R$ 150–300</span></div>
+              </div>
+            </div>
+            
+          </div>
+        </article>
+
+        <!-- Slide 7 – Benefícios -->
+        <article class="slide" aria-label="Slide 7 – Benefícios">
+          <div class="card">
+            <div class="kicker">Por que investir?</div>
+            <h2 class="title">Benefícios para sua <span style="color:var(--brand)">marca</span> 🚀</h2>
+            <div class="list">
+              <div class="item"><span class="dot"></span><span>Mais profissionalismo e confiança</span></div>
+              <div class="item"><span class="dot"></span><span>Atração de clientes certos</span></div>
+              <div class="item"><span class="dot"></span><span>Comunicação clara, bonita e consistente</span></div>
+              <div class="item"><span class="dot"></span><span>Manual que organiza a identidade visual</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 8 – CTA -->
+        <article class="slide" aria-label="Slide 8 – CTA">
+          <div class="card">
+            <div class="kicker">Vamos conversar?</div>
+            <h2 class="title">Gostou? Peça uma <span style="color:var(--accent)">proposta</span> ✉️</h2>
+            <p class="lead">Envie uma mensagem no Instagram ou WhatsApp e receba uma prévia sem compromisso para visualizar seu novo visual.</p>
+            <div class="cta">
+              <a class="btn primary" href="https://www.instagram.com/raiany_anjoss/" target="_blank" rel="noopener">Mandar DM</a>
+              <a class="btn primary" href="https://wa.me/5516997470186" target="_blank" rel="noopener">Abrir WhatsApp</a>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="nav" aria-hidden="true">
+        <button class="arrow left" id="prev2" aria-label="Anterior">◀</button>
+        <button class="arrow right" id="next2" aria-label="Próximo">▶</button>
+      </div>
+    </section>
+
+    <div class="pager" id="pager" aria-label="Indicadores de slides"></div>
+  </div>
+
+  <script>
+    const track = document.getElementById('track');
+    const slides = Array.from(track.children);
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const prev2 = document.getElementById('prev2');
+    const next2 = document.getElementById('next2');
+    const pager = document.getElementById('pager');
+
+    // Build pager bullets
+    slides.forEach((_, i) => {
+      const b = document.createElement('div');
+      b.className = 'bullet' + (i === 0 ? ' active' : '');
+      b.setAttribute('data-index', i);
+      b.addEventListener('click', () => goTo(i));
+      pager.appendChild(b);
+    });
+
+    const bullets = Array.from(pager.children);
+
+    function goTo(index){
+      const x = slides[index].offsetLeft;
+      track.scrollTo({ left: x, behavior: 'smooth' });
+      bullets.forEach(b=>b.classList.remove('active'));
+      bullets[index].classList.add('active');
+    }
+
+    function currentIndex(){
+      const scrollLeft = track.scrollLeft;
+      const w = track.clientWidth;
+      return Math.round(scrollLeft / w);
+    }
+
+    function nextSlide(){
+      const i = currentIndex();
+      goTo(Math.min(i + 1, slides.length - 1));
+    }
+
+    function prevSlide(){
+      const i = currentIndex();
+      goTo(Math.max(i - 1, 0));
+    }
+
+    next.addEventListener('click', nextSlide);
+    next2.addEventListener('click', nextSlide);
+    prev.addEventListener('click', prevSlide);
+    prev2.addEventListener('click', prevSlide);
+
+    // Keyboard nav
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') nextSlide();
+      if(e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Sync bullets on scroll (for touch / swipe)
+    let t; track.addEventListener('scroll', ()=>{
+      clearTimeout(t);
+      t = setTimeout(()=>{
+        const i = currentIndex();
+        bullets.forEach(b=>b.classList.remove('active'));
+        bullets[i]?.classList.add('active');
+      }, 80);
+    });
+  </script>
+</body>
+</html>
